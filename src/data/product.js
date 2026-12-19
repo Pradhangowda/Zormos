@@ -22,7 +22,7 @@ export const PRODUCT = {
   brand: 'Zomato',
   edition: 'Matte Black · Launch Edition',
   tagline: 'Your Temperature. Your Way.',
-  price: null,
+  price: 799,
   pricePlaceholder: '₹ XXXX',
   maxQuantity: 9,
 }
