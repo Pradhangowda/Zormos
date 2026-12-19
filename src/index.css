@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    position: relative;
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-ink antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #e23744;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e23744;
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  /* Slim, dark-first scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0d0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #343437;
+    border: 2px solid #0d0d0e;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #e23744;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase leading-none tracking-[0.24em] sm:text-[11px];
+  }
+
+  .btn {
+    @apply relative inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-6 py-3.5 font-display text-[12px] font-bold uppercase tracking-[0.14em] transition-all duration-300 sm:px-7 sm:py-4 sm:text-[13px];
+  }
+
+  .btn-primary {
+    @apply bg-zred text-white shadow-[0_14px_34px_-14px_rgba(226,55,68,0.8)] hover:-translate-y-0.5 hover:bg-zred-600 hover:shadow-[0_20px_44px_-14px_rgba(226,55,68,0.9)] active:translate-y-0;
+  }
+
+  .btn-light {
+    @apply bg-white text-ink hover:-translate-y-0.5 hover:bg-zred hover:text-white hover:shadow-red-glow active:translate-y-0;
+  }
+
+  .btn-dark {
+    @apply bg-ink text-white hover:-translate-y-0.5 hover:bg-zred hover:text-white active:translate-y-0;
+  }
+
+  .btn-outline-light {
+    @apply border border-white/20 bg-white/[0.04] text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-ink active:translate-y-0;
+  }
+
+  .btn-outline-dark {
+    @apply border border-ink/15 bg-transparent text-ink hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white active:translate-y-0;
+  }
+
+  .glass-dark {
+    @apply border border-white/10 bg-white/[0.055] backdrop-blur-xl;
+  }
+
+  .glass-light {
+    @apply border border-white/40 bg-white/75 backdrop-blur-xl;
+  }
+
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .grid-lines-dark {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .grid-lines-light {
+    background-image: linear-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .text-outline-light {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .text-outline-dark {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(17, 17, 17, 0.18);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.6rem, 6vw, 6.15rem);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+  }
+
+  .h2-display {
+    font-size: clamp(2.25rem, 5.2vw, 5.1rem);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+
+  .h3-display {
+    font-size: clamp(1.65rem, 2.8vw, 2.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+}
+
+@layer utilities {
+  .text-shadow-deep {
+    text-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+}
+
+/* Infinite campaign marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zormos-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes zormos-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes zormos-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes zormos-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  80%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes zormos-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float {
+  animation: zormos-float 6.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: zormos-spin-slow 46s linear infinite;
+}
+
+.hotspot-ring {
+  animation: zormos-pulse-ring 2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .animate-float,
+  .animate-spin-slow,
+  .hotspot-ring {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

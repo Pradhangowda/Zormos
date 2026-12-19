@@ -1,0 +1,16 @@
+{
+  "name": "ZORMOS by Zomato",
+  "short_name": "ZORMOS",
+  "description": "The smart temperature-controlled thermos flask. Your Temperature. Your Way.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#E23744",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
